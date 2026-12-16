@@ -1,0 +1,36 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
+<meta name="theme-color" content="#05070b">
+<meta name="description" content="Touch-optimized procedural Death Star 3D explorer">
+<title>Death Star — Mobile 3D Explorer</title>
+<style>
+:root{color-scheme:dark;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;background:#05070b;color:#eef3f8}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body,#stage{margin:0;width:100%;height:100%;overflow:hidden}
+#stage{position:fixed;inset:0;touch-action:none}canvas{display:block}
+header{position:fixed;z-index:2;top:env(safe-area-inset-top,12px);left:13px;right:13px;display:flex;justify-content:space-between;pointer-events:none}
+.brand,.status,.toolbar,.hint,.panel{background:rgba(10,16,24,.82);border:1px solid rgba(180,200,220,.2);backdrop-filter:blur(15px)}
+.brand{padding:10px 13px;border-radius:13px}.eyebrow{font-size:9px;letter-spacing:.2em;color:#a7b6c5;text-transform:uppercase}h1{font-size:15px;margin:4px 0 0}
+.status{padding:9px 11px;border-radius:30px;font-size:10px}
+footer{position:fixed;z-index:2;bottom:calc(env(safe-area-inset-bottom,0px) + 12px);left:10px;right:10px;display:grid;gap:8px;justify-items:center;pointer-events:none}
+.hint{padding:7px 11px;border-radius:30px;font-size:10px;color:#bdc9d5}.toolbar{pointer-events:auto;display:flex;flex-wrap:wrap;justify-content:center;gap:6px;padding:8px;border-radius:16px;width:100%}
+button{background:#1b2734;color:#edf3f8;border:1px solid #344352;border-radius:10px;padding:10px 11px;min-height:38px;font-size:11px;font-weight:600}button.active{background:#d4e0eb;color:#101821}
+.panel{display:none;position:fixed;z-index:3;top:75px;right:12px;width:min(240px,calc(100vw - 24px));padding:13px;border-radius:14px}.panel.show{display:block}.panel h2{font-size:12px;margin:0 0 7px}.panel p{font-size:11px;line-height:1.5;color:#b6c3d0;margin:0}.panel button{float:right;min-height:26px;padding:3px 8px}
+#loading{position:fixed;z-index:5;inset:0;display:grid;place-items:center;background:#05070b;color:#c1cfdd;font-size:11px;letter-spacing:.18em;text-transform:uppercase}
+#loading.done{display:none}#error{display:none;position:fixed;z-index:6;top:40%;left:12px;right:12px;padding:14px;background:#35191e;border:1px solid #85404b;border-radius:12px;font-size:12px}
+@media(min-width:700px){.toolbar{width:auto;max-width:760px}}
+</style>
+<script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.170.0/examples/jsm/"}}</script>
+</head>
+<body>
+<div id="stage"></div><div id="loading">Initializing orbital viewport</div><div id="error"></div>
+<header><div class="brand"><div class="eyebrow">Imperial engineering archive</div><h1>DEATH STAR / DS-01</h1></div><div class="status" id="quality">MOBILE · AUTO</div></header>
+<section class="panel" id="info"><button id="closeInfo">✕</button><h2 id="infoTitle">Surface architecture</h2><p id="infoText">Drag to orbit, pinch to zoom and use the controls to inspect major structures.</p></section>
+<footer><div class="hint">Drag to orbit · Pinch to zoom · Two fingers to pan</div><nav class="toolbar">
+<button id="laser" class="active">Superlaser</button><button id="trench">Equator</button><button id="orbit">Auto orbit</button><button id="reset">Reset view</button><button id="qualityBtn">Quality: Auto</button><button id="inspect">Inspect</button>
+</nav></footer>
+<script type="module" src="./src/main.js"></script>
+</body></html>
